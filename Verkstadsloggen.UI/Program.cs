@@ -14,7 +14,7 @@ namespace Verkstadsloggen.UI
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-            if(builder.Environment.IsProduction() && builder.Configuration.GetValue<bool>("UseStaticWebAssetsLocally"))
+            if (builder.Environment.IsProduction() && builder.Configuration.GetValue<bool>("UseStaticWebAssetsLocally"))
             {
                 builder.WebHost.UseStaticWebAssets();
             }

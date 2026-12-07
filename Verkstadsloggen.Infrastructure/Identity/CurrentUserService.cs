@@ -22,7 +22,7 @@ namespace Verkstadsloggen.Infrastructure.Identity
             var isMechanic = principal.IsInRole("Mechanic");
 
             Guid? personId = null;
-            if(isMechanic)
+            if (isMechanic)
             {
                 var user = await _userManager.GetUserAsync(principal);
                 personId = user?.PersonId;

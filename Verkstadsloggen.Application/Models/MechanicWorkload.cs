@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Verkstadsloggen.Application
+﻿namespace Verkstadsloggen.Application.Models
 {
     public record MechanicWorkload(Guid? MechanicId, string Name, int NotStarted, int InProgress, int Completed)
     {

@@ -48,13 +48,13 @@
         @foreach (var l in Model.Loads)
         {
             <div class="d-flex align-items-center gap-3 mb-2">
-                <div style="width:160px">@l.Name</div>
-                <div class="progress flex-grow-1" style="height:14px">
-                    <div class="progress-bar bg-warning" style="flex:@l.InProgress 1 0"></div>
-                    <div class="progress-bar bg-secondary" style="flex:@l.NotStarted 1 0"></div>
-                    <div class="progress-bar bg-success" style="flex:@l.Completed 1 0"></div>
+                <div class="workload-name">@l.Name</div>
+                <div class="progress flex-grow-1 workload-bar">
+                    <div class="progress-bar bg-warning" data-flex="@l.InProgress"></div>
+                    <div class="progress-bar bg-secondary" data-flex="@l.NotStarted"></div>
+                    <div class="progress-bar bg-success" data-flex="@l.Completed"></div>
                 </div>
-                <div style="width:30px" class="text-end">@l.Total</div>
+                <div class="workload-total text-end">@l.Total</div>
             </div>
         }
         <div class="small text-muted">

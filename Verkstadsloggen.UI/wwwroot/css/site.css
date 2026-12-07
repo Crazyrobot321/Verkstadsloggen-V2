@@ -60,3 +60,14 @@ body {
     font-weight: 600;
     padding: 3px 8px;
 }
+.workload-name {
+    width: 160px;
+}
+
+.workload-bar {
+    height: 14px;
+}
+
+.workload-total {
+    width: 30px;
+}

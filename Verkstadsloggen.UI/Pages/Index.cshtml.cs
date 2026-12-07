@@ -14,13 +14,14 @@ public class DashboardModel : PageModel
 {
     private readonly IJobService _jobService;
     private readonly IMechanicService _mechanicService;
-    private readonly UserManager<ApplicationUser> _userManager;
 
-    public DashboardModel(IJobService jobService, IMechanicService mechanicService, UserManager<ApplicationUser> userManager)
+    private readonly ICurrentUserService _currentUserService;
+
+    public DashboardModel(IJobService jobService, IMechanicService mechanicService, ICurrentUserService currentUserService)
     {
         _jobService = jobService;
         _mechanicService = mechanicService;
-        _userManager = userManager;
+        _currentUserService = currentUserService;
     }
 
     public List<Job> Jobs { get; set; } = new();
@@ -32,11 +33,9 @@ public class DashboardModel : PageModel
 
     public async Task OnGetAsync()
     {
-        var isAdmin = User.IsInRole("Admin");
-        var isMechanic = User.IsInRole("Mechanic");
-        var user = isMechanic ? await _userManager.GetUserAsync(User) : null;
+        var currentUser = await _currentUserService.GetCurrentUserAsync(User);
 
-        Jobs = await _jobService.GetJobsForUserAsync(isAdmin, isMechanic, user?.PersonId);
+        Jobs = await _jobService.GetJobsForUserAsync(currentUser.isAdmin, currentUser.isMechanic, currentUser?.personId);
 
         NotStarted = Jobs.Count(j => j.Status == JobStatus.NotStarted);
         InProgress = Jobs.Count(j => j.Status == JobStatus.InProgress);
@@ -45,8 +44,8 @@ public class DashboardModel : PageModel
         Latest = Jobs.OrderByDescending(j => j.CreatedAt).Take(5).ToList();
 
         var workload = await _mechanicService.GetMechanicWorkloadAsync();
-        Loads = isAdmin
+        Loads = currentUser.isAdmin
             ? workload
-            : workload.Where(w => w.MechanicId == user?.PersonId).ToList();
+            : workload.Where(w => w.MechanicId == currentUser?.personId).ToList();
     }
 }

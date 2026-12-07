@@ -47,6 +47,11 @@ namespace Verkstadsloggen.UI.Pages
         {
             await LoadAsync();
 
+            if (User.IsInRole("Admin") && MechanicId == null)
+            {
+                MechanicId = (await _mechanicService.GetLeastBusyMechanicAsync())?.Id;
+            }
+
             if (!string.IsNullOrWhiteSpace(search))
             {
                 jobs = jobs
@@ -55,8 +60,6 @@ namespace Verkstadsloggen.UI.Pages
                     .ToList();
             }
         }
-
-
 
         public async Task<IActionResult> OnPostAsync()
         {
@@ -75,7 +78,7 @@ namespace Verkstadsloggen.UI.Pages
             {
                 Title = Title,
                 Description = Description,
-                Status = JobStatus.NotStarted, // Set default status
+                Status = JobStatus.NotStarted,
                 CustomerId = CustomerId,
                 MechanicId = MechanicId,
                 LicensePlate = LicensePlate,

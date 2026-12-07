@@ -1,5 +1,6 @@
 using Verkstadsloggen.Application.Interface.Repository;
 using Verkstadsloggen.Application.Interface.Service;
+using Verkstadsloggen.Application.Models;
 using Verkstadsloggen.Domain.Enum;
 using Verkstadsloggen.Domain.Models;
 

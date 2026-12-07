@@ -1,6 +1,6 @@
 ﻿using Verkstadsloggen.Domain.Enum;
 
-namespace Verkstadsloggen.UI;
+namespace Verkstadsloggen.UI.Models;
 
 public static class StatusDisplay
 {

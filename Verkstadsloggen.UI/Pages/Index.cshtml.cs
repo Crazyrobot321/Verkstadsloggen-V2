@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Verkstadsloggen.Application;
+using Verkstadsloggen.Application.Models;
 using Verkstadsloggen.Application.Interface.Service;
 using Verkstadsloggen.Domain.Enum;
 using Verkstadsloggen.Domain.Models;

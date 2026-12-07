@@ -1,7 +1,7 @@
 using Verkstadsloggen.Domain.Enum;
 using Verkstadsloggen.Domain.Models;
 
-namespace Verkstadsloggen.Tests;
+namespace Verkstadsloggen.Tests.DomainTests;
 
 public class JobTests
 {

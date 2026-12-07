@@ -1,3 +1,4 @@
+using Verkstadsloggen.Application.Models;
 using Verkstadsloggen.Domain.Models;
 
 namespace Verkstadsloggen.Application.Interface.Service

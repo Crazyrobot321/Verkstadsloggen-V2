@@ -1,9 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using System;
-using System.Collections.Generic;
 using System.Security.Claims;
-using System.Text;
 using Verkstadsloggen.Application.Interface.Service;
+using Verkstadsloggen.Application.Models;
 
 namespace Verkstadsloggen.Infrastructure.Identity
 {

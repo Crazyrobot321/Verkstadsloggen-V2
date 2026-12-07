@@ -49,11 +49,12 @@
         {
             <div class="d-flex align-items-center gap-3 mb-2">
                 <div class="workload-name">@l.Name</div>
-                <div class="progress flex-grow-1 workload-bar">
-                    <div class="progress-bar bg-warning" data-flex="@l.InProgress"></div>
-                    <div class="progress-bar bg-secondary" data-flex="@l.NotStarted"></div>
-                    <div class="progress-bar bg-success" data-flex="@l.Completed"></div>
-                </div>
+                <svg class="workload-bar flex-grow-1" viewBox="0 0 @(Math.Max(l.Total, 1)) 1" preserveAspectRatio="none"
+                     role="img" aria-label="@l.InProgress in progress, @l.NotStarted not started, @l.Completed completed">
+                    <rect class="bar-in-progress" x="0" width="@l.InProgress" height="1" />
+                    <rect class="bar-not-started" x="@l.InProgress" width="@l.NotStarted" height="1" />
+                    <rect class="bar-completed" x="@(l.InProgress + l.NotStarted)" width="@l.Completed" height="1" />
+                </svg>
                 <div class="workload-total text-end">@l.Total</div>
             </div>
         }

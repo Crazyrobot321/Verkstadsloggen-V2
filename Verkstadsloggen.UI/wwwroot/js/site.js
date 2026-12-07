@@ -2,6 +2,3 @@
 // for details on configuring this project to bundle and minify static web assets.
 
 // Write your JavaScript code.
-document.querySelectorAll('[data-flex]').forEach(el => {
-    el.style.flex = el.dataset.flex + ' 1 0';
-});

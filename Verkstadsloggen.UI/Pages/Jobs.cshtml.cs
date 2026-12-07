@@ -3,8 +3,6 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
 using Verkstadsloggen.Domain.Models;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
-using Verkstadsloggen.Infrastructure.Identity;
 using Verkstadsloggen.Application.Interface.Service;
 using Verkstadsloggen.Domain.Enum;
 
@@ -91,7 +89,7 @@ namespace Verkstadsloggen.UI.Pages
         {
             var currentUser = await _currentUserService.GetCurrentUserAsync(User);
 
-            jobs = await _jobService.GetJobsForUserAsync(currentUser.isAdmin, currentUser.isMechanic, currentUser?.personId);
+            jobs = await _jobService.GetJobsForUserAsync(currentUser.IsAdmin, currentUser.IsMechanic, currentUser.PersonId);
 
             mechanics = await _mechanicService.GetAllMechanicsAsync();
             customers = await _personService.GetAllCustomersAsync();

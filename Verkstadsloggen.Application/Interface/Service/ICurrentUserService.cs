@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Security.Claims;
-using System.Text;
+﻿using System.Security.Claims;
+using Verkstadsloggen.Application.Models;
 
 namespace Verkstadsloggen.Application.Interface.Service
 {
@@ -9,5 +7,4 @@ namespace Verkstadsloggen.Application.Interface.Service
     {
         Task<CurrentUser> GetCurrentUserAsync(ClaimsPrincipal principal);
     }
-    public record CurrentUser(bool isAdmin, bool isMechanic, Guid? personId);
 }

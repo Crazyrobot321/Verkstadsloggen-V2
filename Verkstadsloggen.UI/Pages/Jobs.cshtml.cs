@@ -3,26 +3,25 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
 using Verkstadsloggen.Domain.Models;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
-using Verkstadsloggen.Infrastructure.Identity;
 using Verkstadsloggen.Application.Interface.Service;
+using Verkstadsloggen.Domain.Enum;
 
 namespace Verkstadsloggen.UI.Pages
 {
     [Authorize]
     public class JobsModel : PageModel
     {
-        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly ICurrentUserService _currentUserService;
         private readonly IJobService _jobService;
         private readonly IMechanicService _mechanicService;
         private readonly IPersonService _personService;
 
-        public JobsModel(IJobService jobService, IMechanicService mechanicService, IPersonService personService, UserManager<ApplicationUser> userManager)
+        public JobsModel(IJobService jobService, IMechanicService mechanicService, IPersonService personService, ICurrentUserService currentUserService)
         {
             _jobService = jobService;
             _mechanicService = mechanicService;
             _personService = personService;
-            _userManager = userManager;
+            _currentUserService = currentUserService;
         }
 
         public List<Job> jobs { get; set; } = new();
@@ -47,11 +46,6 @@ namespace Verkstadsloggen.UI.Pages
         public async Task OnGetAsync(string search)
         {
             await LoadAsync();
-
-            if (User.IsInRole("Admin") && MechanicId == null)
-            {
-                MechanicId = (await _mechanicService.GetLeastBusyMechanicAsync())?.Id;
-            }
 
             if (!string.IsNullOrWhiteSpace(search))
             {
@@ -81,7 +75,7 @@ namespace Verkstadsloggen.UI.Pages
             {
                 Title = Title,
                 Description = Description,
-                Status = Domain.Enum.JobStatus.NotStarted, // Set default status
+                Status = JobStatus.NotStarted, // Set default status
                 CustomerId = CustomerId,
                 MechanicId = MechanicId,
                 LicensePlate = LicensePlate,
@@ -93,11 +87,9 @@ namespace Verkstadsloggen.UI.Pages
 
         private async Task LoadAsync()
         {
-            var isAdmin = User.IsInRole("Admin");
-            var isMechanic = User.IsInRole("Mechanic");
-            var user = isMechanic ? await _userManager.GetUserAsync(User) : null;
+            var currentUser = await _currentUserService.GetCurrentUserAsync(User);
 
-            jobs = await _jobService.GetJobsForUserAsync(isAdmin, isMechanic, user?.PersonId);
+            jobs = await _jobService.GetJobsForUserAsync(currentUser.IsAdmin, currentUser.IsMechanic, currentUser.PersonId);
 
             mechanics = await _mechanicService.GetAllMechanicsAsync();
             customers = await _personService.GetAllCustomersAsync();

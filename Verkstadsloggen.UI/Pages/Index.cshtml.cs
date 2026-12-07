@@ -1,11 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Verkstadsloggen.Application;
 using Verkstadsloggen.Application.Interface.Service;
 using Verkstadsloggen.Domain.Enum;
 using Verkstadsloggen.Domain.Models;
-using Verkstadsloggen.Infrastructure.Identity;
 
 namespace Verkstadsloggen.UI.Pages;
 
@@ -14,13 +12,13 @@ public class DashboardModel : PageModel
 {
     private readonly IJobService _jobService;
     private readonly IMechanicService _mechanicService;
-    private readonly UserManager<ApplicationUser> _userManager;
+    private readonly ICurrentUserService _currentUserService;
 
-    public DashboardModel(IJobService jobService, IMechanicService mechanicService, UserManager<ApplicationUser> userManager)
+    public DashboardModel(IJobService jobService, IMechanicService mechanicService, ICurrentUserService currentUserService)
     {
         _jobService = jobService;
         _mechanicService = mechanicService;
-        _userManager = userManager;
+        _currentUserService = currentUserService;
     }
 
     public List<Job> Jobs { get; set; } = new();
@@ -32,11 +30,9 @@ public class DashboardModel : PageModel
 
     public async Task OnGetAsync()
     {
-        var isAdmin = User.IsInRole("Admin");
-        var isMechanic = User.IsInRole("Mechanic");
-        var user = isMechanic ? await _userManager.GetUserAsync(User) : null;
+        var currentUser = await _currentUserService.GetCurrentUserAsync(User);
 
-        Jobs = await _jobService.GetJobsForUserAsync(isAdmin, isMechanic, user?.PersonId);
+        Jobs = await _jobService.GetJobsForUserAsync(currentUser.IsAdmin, currentUser.IsMechanic, currentUser.PersonId);
 
         NotStarted = Jobs.Count(j => j.Status == JobStatus.NotStarted);
         InProgress = Jobs.Count(j => j.Status == JobStatus.InProgress);
@@ -45,8 +41,8 @@ public class DashboardModel : PageModel
         Latest = Jobs.OrderByDescending(j => j.CreatedAt).Take(5).ToList();
 
         var workload = await _mechanicService.GetMechanicWorkloadAsync();
-        Loads = isAdmin
+        Loads = currentUser.IsAdmin
             ? workload
-            : workload.Where(w => w.MechanicId == user?.PersonId).ToList();
+            : workload.Where(w => w.MechanicId == currentUser.PersonId).ToList();
     }
 }

@@ -28,7 +28,7 @@
 @if (isAdmin)
 {
     <details class="mb-4" open="@formOpen">
-        <summary class="btn btn-primary" style="list-style:none">New Job</summary>
+        <summary class="btn btn-primary summary-plain">New Job</summary>
         <form method="post" class="card card-body mt-3">
             <div class="row g-3">
                 <div class="col-md-4">
@@ -75,7 +75,7 @@
 }
 
 <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
-    <form method="get" class="d-flex gap-2 flex-grow-1" style="max-width: 420px">
+    <form method="get" class="d-flex gap-2 flex-grow-1 job-search">
         <input name="search" value="@search" class="form-control text-uppercase"
                placeholder="Search license plate, e.g. ABC123" aria-label="Search license plate" />
         <input type="hidden" name="status" value="@status" />
@@ -101,7 +101,7 @@
                     {
                         <span class="plate"><i>S</i><b>@job.LicensePlate</b></span>
                     }
-                    <div class="flex-grow-1" style="min-width: 200px">
+                    <div class="flex-grow-1 job-info">
                         <div class="fw-semibold">@job.Title</div>
                         <div class="small text-muted">
                             @(job.Customer != null ? $"{job.Customer.FirstName} {job.Customer.LastName}" : "No Customer")
